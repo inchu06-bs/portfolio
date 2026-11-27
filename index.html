@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inchara B S | Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBF5E6; --cream2:#F3EAD3; --blue:#CFE8F7; --blue2:#9FCDEA; --ink:#1E3A52; --muted:#587089; --line:#D8E3EA; --head:"Sora","Segoe UI",Arial,sans-serif; --body:"DM Sans","Segoe UI",Arial,sans-serif }
+    * { box-sizing:border-box; margin:0; padding:0 }
+    html { scroll-behavior:smooth }
+    body { background:var(--cream); color:var(--ink); font:400 16px/1.6 var(--body) }
+    a { color:inherit }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 20px }
+    h1,h2,h3 { font-family:var(--head); line-height:1.2 }
+    h2 { font-size:28px; margin-bottom:6px }
+    h3 { font-size:18px }
+    p { max-width:64ch }
+    .small { color:var(--muted); font-size:14px }
+    .lead { color:var(--muted); margin-bottom:28px }
+    .nav { position:sticky; top:0; z-index:10; background:rgba(251,245,230,.95); border-bottom:1px solid var(--line) }
+    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:68px }
+    .logo { font:700 20px var(--head); text-decoration:none; display:flex; align-items:center; gap:10px }
+    .logo i { font-style:normal; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--blue2); border:2px solid var(--ink); font-size:14px }
+    .menu { display:flex; gap:4px; list-style:none }
+    .menu a { display:block; padding:8px 14px; border-radius:999px; text-decoration:none }
+    .menu a:hover,.menu a.active { background:var(--blue) }
+    .hero { background:var(--blue); border-bottom:1px solid var(--blue2); padding:96px 0 104px; text-align:center }
+    .hero h1 { font-size:clamp(34px,6vw,60px); margin-bottom:16px }
+    .hero p { margin:0 auto 28px }
+    .hero .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+    .btn { display:inline-block; padding:12px 26px; border:2px solid var(--ink); border-radius:999px; background:var(--cream); color:var(--ink); font:700 15px var(--body); text-decoration:none }
+    .btn.dark { background:var(--ink); color:var(--cream) }
+    .pagehead { background:var(--blue); border-bottom:1px solid var(--blue2); padding:52px 0 }
+    .pagehead h1 { font-size:clamp(30px,5vw,44px) }
+    section.block { padding:56px 0 8px }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px }
+    .card { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:24px }
+    .card ul { padding-left:18px; margin:10px 0 16px; color:var(--muted) }
+    .card .more { font-weight:700; text-decoration:none; border-bottom:2px solid var(--blue2) }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none }
+    .chips li { padding:5px 13px; border-radius:999px; background:var(--blue); border:1.5px solid var(--blue2); font-size:14px }
+    .cta { margin-top:64px; background:var(--ink); color:var(--cream); padding:56px 0; text-align:center }
+    .cta p { margin:10px auto 22px; color:var(--blue) }
+    .cta .btn { background:var(--blue); border-color:var(--blue) }
+    .tagline { padding:56px 0; text-align:center; font:700 clamp(26px,5vw,44px)/1.2 var(--head) }
+    .acc { border:1.5px solid var(--line); border-radius:14px; background:#fff; margin-bottom:12px; overflow:hidden }
+    .acc button { width:100%; display:flex; justify-content:space-between; padding:16px 20px; background:none; border:0; color:var(--ink); font:700 16px var(--body); text-align:left; cursor:pointer }
+    .acc button::after { content:"+"; font-size:22px }
+    .acc.open button::after { content:"−" }
+    .acc .body { display:none; padding:0 20px 18px }
+    .acc.open .body { display:block }
+    .two { display:grid; grid-template-columns:200px 1fr; gap:32px }
+    .avatar { width:180px; height:180px; border-radius:50%; background:var(--blue); border:3px solid var(--ink); display:grid; place-items:center; font:700 56px var(--head) }
+    .edu { padding:12px 16px; border-left:4px solid var(--blue2); margin-bottom:12px }
+    .plain { padding-left:20px }
+    .plain li { margin-bottom:8px }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:28px }
+    .info>* { display:block; padding:14px 16px; border:2px solid var(--ink); border-radius:14px; background:var(--blue); text-decoration:none; margin-bottom:12px; width:100%; text-align:left; color:var(--ink) }
+    .info span { display:block; font-size:13px; color:var(--muted) }
+    form { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:24px }
+    label { display:block; font-weight:700; font-size:14px }
+    input,textarea { width:100%; padding:10px 12px; margin:4px 0 14px; border:1.5px solid var(--line); border-radius:10px; font:inherit }
+    textarea { min-height:120px }
+    footer { margin-top:64px; background:var(--cream2); border-top:1px solid var(--line); padding:40px 0 20px }
+    .fgrid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px }
+    footer h4 { margin-bottom:10px }
+    footer ul { list-style:none }
+    footer li { margin-bottom:6px }
+    footer a { text-decoration:none; color:var(--muted) }
+    .copy { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center }
+    .page { display:none }.page.active { display:block }
+    @media(max-width:760px) { .menu { display:none } .menu.open { display:flex; position:absolute; top:68px; left:0; right:0; background:var(--cream); flex-direction:column; padding:12px 20px } .two,.contact-grid,.fgrid { grid-template-columns:1fr } .avatar { width:140px; height:140px } }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <div class="page active" id="page-home">
+    <header class="hero"><div class="wrap"><h1>Learn. Build. Grow with code.</h1><p>Hi, I’m Inchara, a beginner developer building AI projects that solve real problems.</p><div class="btns"><a class="btn dark" href="#contact">Let’s talk</a><a class="btn" href="#projects">See my projects</a></div></div></header>
+    <main class="wrap"><section class="block"><h2>What I work with</h2><p class="lead">The areas I am learning and building in right now.</p><div class="grid">
+      <div class="card"><h3>Programming</h3><ul><li>Python and Java</li><li>C++ and Embedded C</li><li>Problem-solving</li></ul></div>
+      <div class="card"><h3>Web Development</h3><ul><li>HTML and CSS</li><li>React.js</li><li>Responsive pages</li></ul></div>
+      <div class="card"><h3>AI and Cloud</h3><ul><li>Computer Vision and YOLOv8</li><li>TensorFlow</li><li>Google Cloud and Vertex AI Agent Builder</li></ul></div>
+      <div class="card"><h3>Databases</h3><ul><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+    </div></section></main>
+    <section class="cta"><div class="wrap"><h2>Looking for a student developer for an internship or project?</h2><p>Let’s talk about what you are building.</p><a class="btn" href="#contact">Get in touch</a></div></section>
+  </div>
+
+  <div class="page" id="page-skills"><header class="pagehead"><div class="wrap"><h1>Skills</h1><p>Technical and soft skills from my coursework, projects and internships.</p></div></header><main class="wrap"><section class="block"><div class="grid">
+    <div class="card"><h3>Programming Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>C++</li><li>Embedded C</li></ul></div><div class="card"><h3>Web Development</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>React.js</li></ul></div><div class="card"><h3>AI and Cloud</h3><ul class="chips"><li>Computer Vision</li><li>YOLOv8</li><li>TensorFlow</li><li>Google Cloud Platform</li><li>Generative AI</li><li>Agentic AI</li></ul></div>
+  </div></section></main></div>
+
+  <div class="page" id="page-projects"><header class="pagehead"><div class="wrap"><h1>Projects</h1><p>Select a project to see what it does and the tools I used.</p></div></header><main class="wrap"><section class="block">
+    <div class="acc open"><button>1st Point Trash Type Detector</button><div class="body"><p>Detects trash as biodegradable, recyclable or hazardous in real time.</p><p class="small">Tools: Computer Vision, Python, TensorFlow</p></div></div>
+    <div class="acc"><button>Resource Optimiser and Sustainable Management Chatbot</button><div class="body"><p>Recommends sustainable energy, water and material use.</p><p class="small">Tools: Google Cloud Platform, Vertex AI Agent Builder</p></div></div>
+    <div class="acc"><button>AI-Based Emotion Detection Smart Mirror</button><div class="body"><p>Recognises facial expressions and shows motivational messages.</p><p class="small">Tools: Computer Vision, Deep Learning, Python, AI, IoT</p></div></div>
+  </section></main></div>
+
+  <div class="page" id="page-about"><header class="pagehead"><div class="wrap"><h1>About me</h1><p>Education, internships, achievements and interests.</p></div></header><main class="wrap"><section class="block"><div class="two"><div class="avatar">IB</div><div><h2>Hi, I’m Inchara</h2><p>I’m an Information Science Engineering student at BNM Institute of Technology in Bengaluru. I enjoy programming and databases, and I build AI projects with computer vision and cloud tools.</p></div></div></section><section class="block"><h2>Education</h2><div class="edu"><h3>BNM Institute of Technology</h3><p>B.E. in Information Science and Engineering · CGPA: 8.66</p></div></section></main></div>
+
+  <div class="page" id="page-contact"><header class="pagehead"><div class="wrap"><h1>Get in touch</h1><p>I’d love to hear from you.</p></div></header><main class="wrap"><section class="block"><div class="contact-grid"><div class="info"><a href="mailto:incharabs28@gmail.com"><span>Email</span>incharabs28@gmail.com</a><a href="tel:+918792790186"><span>Phone</span>+91 87927 90186</a><a href="https://www.linkedin.com/in/inchara-b-s-ba919838b" target="_blank" rel="noopener"><span>LinkedIn</span>linkedin.com/in/inchara-b-s</a><a href="https://github.com/inchu06-bs" target="_blank" rel="noopener"><span>GitHub</span>github.com/inchu06-bs</a></div><form id="contactForm"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn dark" type="submit">Send</button></form></div></section></main></div>
+
+  <div id="site-footer"></div>
+  <script>
+    const ME = { name:"Inchara B S", email:"incharabs28@gmail.com", phone:"+91 87927 90186", phoneLink:"+918792790186", linkedin:"https://www.linkedin.com/in/inchara-b-s-ba919838b", github:"https://github.com/inchu06-bs", place:"Bengaluru, Karnataka, India" };
+    const PAGES = [["home","Home"],["skills","Skills"],["projects","Projects"],["about","About"],["contact","Contact"]];
+    document.getElementById("site-nav").innerHTML = `<nav class="nav"><div class="wrap"><a class="logo" href="#home"><i>IB</i>${ME.name}</a><ul class="menu">${PAGES.map(([id,t])=>`<li><a href="#${id}">${t}</a></li>`).join("")}</ul></div></nav>`;
+    document.getElementById("site-footer").innerHTML = `<footer><div class="wrap"><div class="fgrid"><div><h4>${ME.name}</h4><p class="small">Beginner developer and Information Science Engineering student from Bengaluru.</p></div><div><h4>Pages</h4><ul>${PAGES.map(([id,t])=>`<li><a href="#${id}">${t}</a></li>`).join("")}</ul></div><div><h4>Follow and contact</h4><ul><li><a href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${ME.github}" target="_blank" rel="noopener">GitHub: github.com/inchu06-bs</a></li><li><a href="mailto:${ME.email}">${ME.email}</a></li></ul></div></div><p class="copy">© 2026 ${ME.name}. All rights reserved.</p></div></footer>`;
+    document.querySelectorAll(".acc button").forEach(button => button.addEventListener("click", () => button.parentElement.classList.toggle("open")));
+    document.getElementById("contactForm").addEventListener("submit", event => { event.preventDefault(); const data = new FormData(event.target); const body=`${data.get("message")}\n\nFrom: ${data.get("name")} (${data.get("email")})`; location.href=`mailto:${ME.email}?subject=${encodeURIComponent("Portfolio message from "+data.get("name"))}&body=${encodeURIComponent(body)}`; });
+    function show() { const id=location.hash.slice(1)||"home"; const target=["home","skills","projects","about","contact"].includes(id)?id:"home"; document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===`page-${target}`)); document.querySelectorAll(".menu a").forEach(link=>link.classList.toggle("active",link.getAttribute("href")===`#${target}`)); window.scrollTo(0,0); }
+    window.addEventListener("hashchange",show); show();
+  </script>
+</body>
+</html>
